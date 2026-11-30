@@ -4,7 +4,7 @@ backend:
   repo: newage/justcitizen
   branch: main
   # TODO: URL наявного OAuth Worker на Cloudflare (без кінцевого слеша)
-  base_url: https://REPLACE-WITH-OAUTH-WORKER.workers.dev
+  base_url: https://justcitizen-auth.vadim-leontiev.workers.dev
 
 media_folder: public/media
 public_folder: /media
