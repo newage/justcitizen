@@ -1,0 +1,33 @@
+{
+  "sunoProfileUrl": "https://suno.com/@justcitizen",
+  "hero": {
+    "eyebrow": "Techno-Shaman · Hardcore made on Suno",
+    "lead": "High-bpm electronic alchemy: hard techno, industrial hardcore, schranz and frenchcore, brewed for the joy of listening and making noise.",
+    "primaryCta": "Listen on Suno",
+    "secondaryCta": "Explore the sound"
+  },
+  "ticker": ["Hard Techno", "Industrial Hardcore", "Schranz", "Frenchcore", "Speedcore", "Happy Hardstyle", "No Jazz"],
+  "about": {
+    "heading": "No rules.",
+    "headingAccent": "Just pure energy.",
+    "text": "Not a club DJ, not a brand — just a citizen who loves hard music. A true melomaniac who listens to everything, then goes to Suno to cook up his own: genre-bending experiments, pounding kicks, distorted textures and tempos that don't apologise. Every sound is welcome… though jazz is where I draw the line.",
+    "featuredTrack": "la-berceuse-lunatique"
+  },
+  "stylesSection": {
+    "heading": "Styles in the cauldron.",
+    "lead": "The recipes behind the tracks — the sounds that fill every brew."
+  },
+  "releasesSection": { "heading": "Albums &", "headingAccent": "playlists." },
+  "tracksSection": { "heading": "Fresh from", "headingAccent": "the cauldron." },
+  "cta": {
+    "heading": "Plug in. Turn it",
+    "headingAccent": "up.",
+    "text": "All tracks live on Suno — follow to catch every new experiment the moment it drops.",
+    "button": "Follow @justcitizen on Suno"
+  },
+  "footer": { "text": "© 2026 JustCitizen · No rules. (Except jazz.)" },
+  "seo": {
+    "title": "JustCitizen — Hard techno, industrial hardcore & schranz",
+    "description": "High-bpm electronic alchemy made on Suno: hard techno, industrial hardcore, schranz, frenchcore and more."
+  }
+}

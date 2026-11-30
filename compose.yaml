@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "4321:4321"
+    volumes:
+      - .:/app
+    environment:
+      - HOME=/tmp
+      - CHOKIDAR_USEPOLLING=true

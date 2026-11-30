@@ -1,0 +1,124 @@
+# Sveltia CMS. Схеми мають відповідати src/content.config.ts та src/lib/site.ts.
+backend:
+  name: github
+  repo: newage/justcitizen
+  branch: main
+  # TODO: URL наявного OAuth Worker на Cloudflare (без кінцевого слеша)
+  base_url: https://REPLACE-WITH-OAUTH-WORKER.workers.dev
+
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: tracks
+    label: Tracks
+    folder: src/content/tracks
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: styles, label: Style tags, widget: list, required: false, default: [] }
+      - { name: bpm, label: BPM, widget: number, value_type: int, min: 1, required: false }
+      - { name: key, label: Key, widget: string, required: false }
+      - { name: cover, label: Cover, widget: image, required: false, media_folder: /public/media/covers, public_folder: /media/covers }
+      - { name: audio, label: Audio (m4a), widget: file, required: false, media_folder: /public/media/audio, public_folder: /media/audio, choose_url: false }
+      - { name: sunoUrl, label: Suno URL, widget: string, required: false, pattern: ["^https://", "Must be a https URL"] }
+
+  - name: releases
+    label: Releases
+    folder: src/content/releases
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: type, label: Type, widget: select, options: [album, playlist] }
+      - { name: meta, label: Meta (e.g. "Album · 7 tracks"), widget: string }
+      - { name: sunoUrl, label: Suno URL, widget: string, pattern: ["^https://", "Must be a https URL"] }
+      - { name: cover, label: Cover, widget: image, required: false, media_folder: /public/media/covers, public_folder: /media/covers }
+
+  - name: styles
+    label: Styles
+    folder: src/content/styles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: desc, label: Description, widget: text }
+
+  - name: settings
+    label: Site
+    files:
+      - name: site
+        label: Site texts
+        file: src/content/site.json
+        fields:
+          - { name: sunoProfileUrl, label: Suno profile URL, widget: string }
+          - name: hero
+            label: Hero
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: lead, label: Lead, widget: text }
+              - { name: primaryCta, label: Primary button, widget: string }
+              - { name: secondaryCta, label: Secondary button, widget: string }
+          - { name: ticker, label: Ticker items, widget: list }
+          - name: about
+            label: About
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: headingAccent, label: Heading accent, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: featuredTrack, label: Featured track, widget: relation, collection: tracks, search_fields: [title], value_field: "{{slug}}", display_fields: [title] }
+          - name: stylesSection
+            label: Styles section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Lead, widget: text }
+          - name: releasesSection
+            label: Releases section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: headingAccent, label: Heading accent, widget: string }
+          - name: tracksSection
+            label: Tracks section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: headingAccent, label: Heading accent, widget: string }
+          - name: cta
+            label: Call to action
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: headingAccent, label: Heading accent, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button, widget: string }
+          - name: footer
+            label: Footer
+            widget: object
+            fields:
+              - { name: text, label: Text, widget: string }
+          - name: seo
+            label: SEO
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }

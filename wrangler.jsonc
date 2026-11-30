@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "justcitizen",
+  "compatibility_date": "2026-11-01",
+  // Статичний сайт: Worker віддає лише ./dist (Workers Static Assets), власного коду немає.
+  // Workers Builds: Build command `npm run build`, Deploy command `npx wrangler deploy`.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

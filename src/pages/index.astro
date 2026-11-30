@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.webp';
+import dj from '../assets/dj.jpg';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Player from '../components/Player.astro';
+import { site } from '../lib/site';
+import { loadFeatured, loadReleases, loadStyles, loadTracks } from '../lib/content';
+
+const tracks = await loadTracks();
+const featured = await loadFeatured(tracks);
+const releases = await loadReleases();
+const styles = await loadStyles();
+const profile = site.sunoProfileUrl;
+const eyebrow = "margin: 0; font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #D4FF3A";
+const h2 = 'margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04';
+const gradients = [
+  'linear-gradient(135deg, #D4FF3A, #9B7BFF)',
+  'linear-gradient(135deg, #9B7BFF, #F2F0F5)',
+  'linear-gradient(135deg, #7C6BD6, #B8E62E)',
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Layout title={site.seo.title} description={site.seo.description}>
+<div style="background: #0B0B0D; color: #F2F0F5; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+<section id="start" class="hero" style="position: relative; display: flex; flex-direction: column; background: #050406">
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+    <Image class="kb" src={hero} alt="" widths={[768, 1344]} sizes="100vw" loading="eager" fetchpriority="high" style="width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; display: block" />
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,4,6,0.85) 0%, rgba(5,4,6,0.35) 45%, rgba(5,4,6,0) 70%), linear-gradient(180deg, rgba(5,4,6,0) 60%, #0B0B0D 100%)"></div>
+  <Header profileUrl={profile} />
+  <div class="hc" style="position: relative; flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 28px">
+    <div style="display: flex; gap: 18px; align-items: center">
+      <div class="eq" aria-hidden="true" style="display: flex; gap: 4px; align-items: flex-end; height: 28px"><span style="height: 28px"></span><span style="height: 20px"></span><span style="height: 28px"></span><span style="height: 16px"></span><span style="height: 26px"></span><span style="height: 22px"></span></div>
+      <p style={eyebrow}>{site.hero.eyebrow}</p>
+    </div>
+    <h1 class="gl" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(52px, 10vw, 156px); line-height: 0.9; letter-spacing: -0.03em">JUST<br />CITIZEN<span style="color: #D4FF3A">_</span></h1>
+    <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #CFCCD6; max-width: 640px">{site.hero.lead}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a class="bp" href={profile} style="text-decoration: none; font-weight: 600; padding: 17px 30px; border-radius: 999px; font-size: 16px">{site.hero.primaryCta} <span class="ar">→</span></a>
+      <a class="bo" href="#styles" style="text-decoration: none; font-weight: 500; padding: 16px 28px; border-radius: 999px; font-size: 16px">{site.hero.secondaryCta} <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="tk tkr" aria-hidden="true" style="background: #D4FF3A; color: #0B0B0D; padding: 18px 0; overflow: hidden; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; text-transform: uppercase">
+  <div class="tick" style="display: flex; width: max-content; white-space: nowrap; gap: 40px">
+    {[0, 1].map(() => <span>{site.ticker.join(' ✺ ')} ✺</span>)}
+  </div>
+</div>
+
+<section id="about" style="position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0 auto 0 0; width: 65%; min-width: 560px; -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 100%); mask-image: linear-gradient(90deg, #000 30%, transparent 100%)">
+    <Image src={dj} alt="" widths={[768, 1344]} sizes="65vw" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block; opacity: 0.55" />
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #0B0B0D 0%, rgba(11,11,13,0) 22%, rgba(11,11,13,0) 78%, #0B0B0D 100%)"></div>
+  <div class="px" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 128px 32px 112px">
+  <div class="rv" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 22px">
+      <p style={eyebrow}>01 / About</p>
+      <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04">{site.about.heading} <span style="color: #9B7BFF">{site.about.headingAccent}</span></h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A9A6B0">{site.about.text}</p>
+    </div>
+    <Player track={featured} profileUrl={profile} />
+  </div>
+  </div>
+</section>
+
+<section id="styles" style="background: #D4FF3A; color: #0B0B0D">
+  <div class="px" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 56px">
+    <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+        <p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700">02 / Sound lab</p>
+        <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.02">{site.stylesSection.heading}</h2>
+      </div>
+      <p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.6; color: #2A2D12">{site.stylesSection.lead}</p>
+    </div>
+    <ul class="rv" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+      {styles.map((s, i) => (
+        <li class="cd st" style="color: #F2F0F5; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-sizing: border-box">
+          <span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #D4FF3A">{pad(i + 1)}</span>
+          <h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2">{s.title}</h3>
+          <p style="margin: 0; color: #A9A6B0; line-height: 1.55; font-size: 15px">{s.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="releases" class="px" style="max-width: 1280px; margin: 0 auto; padding: 128px 32px 64px; display: flex; flex-direction: column; gap: 28px">
+  <div class="rv" style="display: flex; flex-direction: column; gap: 14px">
+    <p style={eyebrow}>03 / Releases</p>
+    <h2 style={h2}>{site.releasesSection.heading} <span style="color: #9B7BFF">{site.releasesSection.headingAccent}</span></h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+    {releases.map((r, i) => (
+      <a class="cd" href={r.sunoUrl} style="text-decoration: none; color: #F2F0F5; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div style="aspect-ratio: 1 / 1; overflow: hidden">
+          {r.cover
+            ? <img class="th" src={r.cover} alt={`${r.title} cover art`} loading="lazy" width="440" height="440" style="width: 100%; height: 100%; object-fit: cover; display: block" />
+            : <div class="th" aria-hidden="true" style={`width: 100%; height: 100%; background: ${gradients[i % gradients.length]}`}></div>}
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: Unbounded, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.25">{r.title}</span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #A9A6B0">{r.meta} <span class="ar">→</span></span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section id="tracks" class="px" style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 128px; display: flex; flex-direction: column; gap: 28px">
+  <div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style={eyebrow}>04 / Tracks</p>
+      <h2 style={h2}>{site.tracksSection.heading} <span style="color: #9B7BFF">{site.tracksSection.headingAccent}</span></h2>
+    </div>
+    <span style="font-family: 'Space Mono', monospace; color: #A9A6B0; font-size: 14px">{tracks.length} {tracks.length === 1 ? 'pick' : 'picks'}</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+    {tracks.map((t, i) => (
+      <a class="cd" href={t.sunoUrl ?? profile} data-track data-slug={t.slug} data-title={t.title} data-cover={t.cover ?? ''} data-audio={t.audio ?? ''} data-suno={t.sunoUrl ?? ''} data-meta={t.meta} data-tags={JSON.stringify(t.tags)} style="text-decoration: none; color: #F2F0F5; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+        <div style="aspect-ratio: 16 / 9; overflow: hidden; position: relative">
+          <div class="th" style="width: 100%; height: 100%; background: #221F28">
+            {t.cover && <img src={t.cover} alt="" loading="lazy" width="480" height="270" style="width: 100%; height: 100%; object-fit: cover; display: block" />}
+          </div>
+          {t.audio && (
+            <span class="pl" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: #D4FF3A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0B0B0D"><path d="M7 4l13 8-13 8z"></path></svg></span>
+          )}
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #D4FF3A">{pad(i + 1)}</span><span style="font-size: 15px; font-weight: 600">{t.title}</span></div>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #A9A6B0; text-transform: capitalize">{t.audio ? 'Play here' : 'Open on Suno'}{t.styles.length ? ` · ${t.styles.join(' · ')}` : ''}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section style="border-top: 1px solid #2A2830">
+  <div class="px rv" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
+    <h2 class="gl" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 7vw, 96px); line-height: 0.95">{site.cta.heading} <span style="color: #D4FF3A">{site.cta.headingAccent}</span></h2>
+    <p style="margin: 0; color: #A9A6B0; font-size: 18px; line-height: 1.6; max-width: 520px">{site.cta.text}</p>
+    <a class="bp" href={profile} style="text-decoration: none; font-weight: 700; padding: 20px 36px; border-radius: 999px; font-size: 18px">{site.cta.button} <span class="ar">→</span></a>
+  </div>
+</section>
+
+<footer style="max-width: 1280px; margin: 0 auto; padding: 32px; border-top: 1px solid #2A2830; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: #8C8894; font-family: 'Space Mono', monospace; font-size: 13px">
+  <span>{site.footer.text}</span>
+  <a class="ul" href="#start" style="color: #CFCCD6; text-decoration: none">Back to top ↑</a>
+</footer>
+</div>
+<script>
+  import '../scripts/menu';
+  import '../scripts/player';
+</script>
+</Layout>

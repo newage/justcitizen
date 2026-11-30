@@ -1,0 +1,38 @@
+---
+interface Props { profileUrl: string }
+const { profileUrl } = Astro.props;
+const links = [
+  ['About', '#about'],
+  ['Styles', '#styles'],
+  ['Releases', '#releases'],
+  ['Tracks', '#tracks'],
+];
+const item = 'color: #E2E0E6; text-decoration: none; padding: 10px 0 6px';
+const mobileItem = "font-family: Unbounded, sans-serif; font-weight: 900; font-size: 40px; color: #F2F0F5; text-decoration: none; padding: 8px 0; display: flex; gap: 16px; align-items: baseline";
+---
+<header class="hd" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+  <a class="gl" href="#start" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 20px; color: #F2F0F5; text-decoration: none; letter-spacing: 0.02em">JUSTCITIZEN<span style="color: #D4FF3A">.</span></a>
+  <nav class="nd" aria-label="Menu" style="flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
+    {links.map(([label, href]) => <a class="ul" href={href} style={item}>{label}</a>)}
+    <a class="bp" href={profileUrl} style="text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600">Follow on Suno <span class="ar">→</span></a>
+  </nav>
+  <button class="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open style="width: 48px; height: 48px; border-radius: 50%; align-items: center; justify-content: center; cursor: pointer">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"></path></svg>
+  </button>
+</header>
+<div id="mobile-menu" class="mm" role="dialog" aria-label="Menu" hidden style="position: fixed; inset: 0; z-index: 50; background: #0B0B0D; flex-direction: column; gap: 40px; padding: 20px; box-sizing: border-box; overflow-y: auto">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 18px">JUSTCITIZEN<span style="color: #D4FF3A">.</span></span>
+    <button class="sc" type="button" aria-label="Close menu" data-menu-close style="width: 48px; height: 48px; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile menu" style="display: flex; flex-direction: column; gap: 6px">
+    {links.map(([label, href], i) => (
+      <a class="mi" href={href} data-menu-close style={mobileItem}>
+        <span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #D4FF3A; font-weight: 400">{String(i + 1).padStart(2, '0')}</span>{label}
+      </a>
+    ))}
+  </nav>
+  <a class="bp" href={profileUrl} style="margin-top: auto; text-decoration: none; font-weight: 700; padding: 18px; border-radius: 999px; font-size: 16px; text-align: center">Follow on Suno <span class="ar">→</span></a>
+</div>

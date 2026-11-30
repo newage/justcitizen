@@ -1,0 +1,38 @@
+---
+import type { TrackView } from '../lib/content';
+interface Props { track: TrackView; profileUrl: string }
+const { track, profileUrl } = Astro.props;
+const heights = [30,55,40,70,90,60,45,80,100,75,50,65,85,95,60,40,70,88,52,36,62,92,78,58,44,72,96,82,54,38,66,90,74,48,60,84,98,70,46,34,58,80,64,42,30,50,40,28];
+---
+<div class="cd" data-player style="flex: 1 1 440px; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+    <div style="width: 148px; height: 148px; border-radius: 16px; overflow: hidden; flex: none; position: relative; background: #2A2830">
+      {track.cover && <img class="th" data-p-cover src={track.cover} alt={`${track.title} cover art`} width="148" height="148" style="width: 100%; height: 100%; object-fit: cover; display: block" />}
+    </div>
+    <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+      <span data-p-label style="font-family: 'Space Mono', monospace; font-size: 12px; color: #D4FF3A; letter-spacing: 0.12em; text-transform: uppercase">Featured track</span>
+      <span data-p-title style="font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15">{track.title}</span>
+      <span data-p-meta style="color: #A9A6B0; font-size: 14px">{track.meta}</span>
+      <div data-p-tags style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+        {track.tags.map((tag) => <span class="lg" style="border-radius: 999px; padding: 6px 12px; font-family: 'Space Mono', monospace; font-size: 12px">{tag}</span>)}
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; gap: 16px; align-items: center">
+    <button class="bp" type="button" data-p-toggle aria-label="Play" disabled style="width: 60px; height: 60px; flex: none; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg data-p-pause hidden aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B0B0D"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+      <svg data-p-play aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B0B0D"><path d="M7 4l13 8-13 8z"></path></svg>
+    </button>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+      <div style="position: relative; height: 44px">
+        <div data-p-wave aria-hidden="true" style="height: 44px; display: flex; gap: 3px; align-items: center">
+          {heights.map((h) => <span style={`flex: 1; min-width: 2px; border-radius: 2px; height: ${h}%; background: #3A3740; transition: background-color .2s`}></span>)}
+        </div>
+        <input data-p-seek type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" disabled style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer" />
+      </div>
+      <div style="display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 12px; color: #A9A6B0"><span data-p-now>0:00</span><span data-p-total>0:00</span></div>
+    </div>
+  </div>
+  <audio data-p-audio src={track.audio} preload="metadata"></audio>
+  <a class="bo" data-p-suno href={track.sunoUrl ?? profileUrl} hidden={!track.sunoUrl} style="align-self: flex-start; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 14px">Open on Suno <span class="ar">→</span></a>
+</div>
