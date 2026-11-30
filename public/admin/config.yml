@@ -9,6 +9,18 @@ backend:
 media_folder: public/media
 public_folder: /media
 
+# Обкладинки показуються максимум 480px (retina ×2 = 960px), тож стискаємо в браузері
+# при завантаженні. Аудіо (m4a) не чіпається.
+media_library:
+  name: default
+  config:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 960
+        height: 960
+
 collections:
   - name: tracks
     label: Tracks
