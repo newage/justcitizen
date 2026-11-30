@@ -82,7 +82,7 @@ function handshakePage(env: Env, status: 'success' | 'error', content: Record<st
     .replace(/</g, '\\u003c')
     .split(String.fromCharCode(0x2028)).join('\\u2028')
     .split(String.fromCharCode(0x2029)).join('\\u2029');
-  const origin = JSON.stringify(env.ALLOWED_ORIGIN).replace(/</g, '\\u003c');
+  const origin = JSON.stringify(new URL(env.ALLOWED_ORIGIN).origin).replace(/</g, '\\u003c');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Signing in…</title></head><body><p>${
     status === 'success' ? 'Signed in. This window will close automatically.' : 'Sign-in failed.'
   }</p><script nonce="${nonce}">

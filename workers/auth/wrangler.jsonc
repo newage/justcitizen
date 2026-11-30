@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-01",
   "vars": {
     // Origin сайту, де відкривається /admin (без слеша в кінці). TODO: підставити реальний URL/домен
-    "ALLOWED_ORIGIN": "https://justcitizen.vadymleontiev.dev/",
+    "ALLOWED_ORIGIN": "https://justcitizen.vadymleontiev.dev",
     // `repo` — приватний репозиторій, `public_repo` — публічний
     "GITHUB_SCOPE": "repo"
   }
