@@ -1,5 +1,5 @@
 ---
-title: Mminimal techno
+title: Minimal techno
 order: 7
 desc: Hypnotic loops, stripped-back grooves, surgical precision.
 ---
